@@ -22,12 +22,23 @@ public class ShoppingCart {
         String product = scan(scanner);
 
         while(!product.equals("quit")) {
+
             /* TODO:
                - check if the amount of credits is enough, if not stop the execution.
                - otherwise, withdraw the price of the product from the wallet.
                - add the name of the product to the pocket file.
                - print the new balance.
             */
+            int price = Store.getProductPrice(product);
+
+            if (wallet.getBalance() < price) {
+                System.out.println("-------------------------------- \n Not enough credits to buy " + product+ "!\n--------------------------------");
+            }
+            else {
+                wallet.setBalance(wallet.getBalance() - price);
+                pocket.addProduct(product);
+                System.out.println("Added " + product + " for " + price + " credits!");
+            }
 
             // Just to print everything again...
             print(wallet, pocket);
